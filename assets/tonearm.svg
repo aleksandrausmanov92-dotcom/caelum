@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 248 405" fill="none">
+<defs>
+ <linearGradient id="chrome"><stop stop-color="#34354c"/><stop offset=".03" stop-color="#888ca5"/><stop offset=".11" stop-color="#e1e1ed"/><stop offset=".18" stop-color="#fff"/><stop offset=".3" stop-color="#fff"/><stop offset=".38" stop-color="#d3d7e5"/><stop offset=".52" stop-color="#9195ac"/><stop offset=".66" stop-color="#636580"/><stop offset=".77" stop-color="#393c57"/><stop offset=".84" stop-color="#6e7593"/><stop offset=".94" stop-color="#e3e8f9"/><stop offset="1" stop-color="#787997"/></linearGradient>
+ <linearGradient id="dark"><stop stop-color="#171827"/><stop offset=".12" stop-color="#66657b"/><stop offset=".24" stop-color="#515064"/><stop offset=".38" stop-color="#39394a"/><stop offset=".7" stop-color="#171825"/><stop offset=".89" stop-color="#0b0a16"/><stop offset=".97" stop-color="#45435c"/><stop offset="1" stop-color="#23243c"/></linearGradient>
+ <linearGradient id="cap" x2=".3" y2=".98"><stop stop-color="#fff"/><stop offset=".12" stop-color="#edf0ff"/><stop offset=".43" stop-color="#c7c9da"/><stop offset=".54" stop-color="#9a9bb5"/><stop offset=".64" stop-color="#ecefff"/><stop offset="1" stop-color="#fff"/></linearGradient>
+ <linearGradient id="edge" x2="0" y2="1"><stop stop-color="#feffff"/><stop offset=".35" stop-color="#eef1ff"/><stop offset=".42" stop-color="#aeb3ce"/><stop offset=".67" stop-color="#8c91af"/><stop offset=".88" stop-color="#747797"/><stop offset="1" stop-color="#45465c"/></linearGradient>
+ <linearGradient id="plastic" x2=".85" y2=".56"><stop stop-color="#fefeff"/><stop offset=".52" stop-color="#f2f3ff"/><stop offset=".8" stop-color="#dfdff1"/><stop offset="1" stop-color="#999ab8"/></linearGradient>
+ <radialGradient id="radial" cx=".27" cy=".18" r=".87"><stop stop-color="#fff"/><stop offset=".43" stop-color="#ecf1ff"/><stop offset=".7" stop-color="#bcc1d9"/><stop offset=".94" stop-color="#888ca8"/><stop offset="1" stop-color="#545776"/></radialGradient>
+ <g id="line"><path d="M-28 0h56" stroke="#111124" stroke-width="2.1" opacity=".77"/><path d="M-28 1h56" stroke="white" stroke-width=".84" opacity=".62"/></g>
+</defs>
+<g transform="rotate(13 154 92)">
+ <!-- Counterweight with machined ribs -->
+ <rect x="136" y="8" width="36" height="87" rx="3" fill="url(#dark)"/>
+ <rect x="126" y="2" width="56" height="40" rx="7" fill="url(#chrome)" stroke="#62657c"/>
+ <rect x="125" y="12" width="58" height="25" rx="2" fill="url(#dark)"/>
+ <use xlink:href="#line" x="154" y="12"/><use xlink:href="#line" x="154" y="16"/><use xlink:href="#line" x="154" y="20"/><use xlink:href="#line" x="154" y="24"/><use xlink:href="#line" x="154" y="28"/><use xlink:href="#line" x="154" y="32"/><use xlink:href="#line" x="154" y="36"/>
+ <!-- Main polished tube -->
+ <rect x="143" y="98" width="22" height="156" fill="url(#chrome)" stroke="#565873" stroke-width="1"/>
+ <path d="M147 118v135" stroke="#fff" stroke-width="1.4"/><path d="M161 117v135" stroke="#272947" opacity=".4"/>
+ <rect x="139" y="120" width="30" height="44" rx="3" fill="url(#dark)" stroke="#424256"/>
+ <rect x="138" y="126" width="32" height="29" rx="4" fill="url(#chrome)"/>
+ <path d="M139 161h30" stroke="#acafcc" stroke-width="2"/>
+</g>
+<!-- Elbow, continuous highlights -->
+<g stroke-linejoin="round">
+ <path d="M121 237l-4 17q-2 8-7 15l-47 65" stroke="#4f516e" stroke-width="23"/>
+ <path d="M121 237l-4 17q-2 8-7 15l-47 65" stroke="#ced2eb" stroke-width="21"/>
+ <path d="M121 237l-4 17q-2 8-7 15l-47 65" stroke="#f4f5ff" stroke-width="18"/>
+ <path d="M123 237l-4 17q-2 9-8 16l-47 66" stroke="#9a9db6" stroke-width="12"/>
+ <path d="M125 238l-4 17q-2 9-8 16l-47 66" stroke="#636681" stroke-width="8"/>
+ <path d="M126 238l-4 17q-2 9-8 17l-47 66" stroke="#363954" stroke-width="3"/>
+ <path d="M116 236l-4 17q-2 8-6 13l-47 65" stroke="#fff" stroke-width="3"/>
+</g>
+<g transform="rotate(13 121 237)">
+ <rect x="108" y="226" width="26" height="16" rx="2" fill="url(#chrome)" stroke="#565673"/>
+ <path d="M108 239h26" stroke="#373957" stroke-width="2"/>
+</g>
+<!-- Bearings -->
+<circle cx="154" cy="98" r="55" fill="#15152f" opacity=".62"/>
+<circle cx="154" cy="96" r="54" fill="url(#chrome)" stroke="#555871" stroke-width="1.5"/>
+<circle cx="154" cy="91" r="52" fill="url(#cap)" stroke="#fff" stroke-width="2"/>
+<circle cx="154" cy="91" r="46" fill="#292940" stroke="#777a93"/>
+<circle cx="154" cy="93" r="40" fill="url(#chrome)"/>
+<circle cx="154" cy="87" r="39.5" fill="url(#radial)" stroke="#f9faff" stroke-width="1.4"/>
+<circle cx="154" cy="87" r="33" stroke="#737492" stroke-width="1"/>
+<circle cx="154" cy="87" r="31.5" fill="url(#plastic)" stroke="#fff" stroke-width="1.7"/>
+<circle cx="154" cy="87" r="26.5" fill="url(#chrome)" stroke="#666874" stroke-width=".8"/>
+<circle cx="154" cy="86" r="25.5" fill="url(#cap)"/>
+<circle cx="154" cy="86" r="21.7" fill="none" stroke="#73757d" stroke-opacity=".5" stroke-width=".65"/>
+<circle cx="154" cy="86" r="19" fill="url(#plastic)" stroke="#ffffff"/>
+<circle cx="154" cy="86" r="7" fill="url(#dark)" stroke="#55565d" stroke-width="1"/>
+<circle cx="154" cy="85" r="5.5" fill="url(#chrome)"/>
+<path d="M154 61v8" stroke="#47494f" stroke-width="2"/>
+<g transform="rotate(36 68 327)">
+ <!-- Head, stylus and grip -->
+ <rect x="56" y="284" width="24" height="55" rx="3" fill="url(#chrome)" stroke="#444762"/>
+ <rect x="54" y="294" width="28" height="31" rx="2" fill="url(#dark)"/>
+ <rect x="53" y="302" width="30" height="8" rx="2" fill="url(#chrome)"/>
+ <rect x="53" y="342" width="30" height="59" rx="5" fill="url(#dark)" stroke="#151428"/>
+ <path d="M61 401v-12h14v12Z" fill="#65607f"/>
+ <rect x="44" y="318" width="48" height="72" rx="10" fill="url(#edge)" stroke="#2d2e4c" stroke-width="2.3"/>
+ <rect x="46" y="315" width="44" height="65" rx="9" fill="url(#plastic)" stroke="#fff" stroke-width="2.4"/>
+ <rect x="53" y="323" width="30" height="50" rx="5" fill="url(#dark)" stroke="#777991" stroke-width="1.3"/>
+ <g stroke="#aeaec6" stroke-width="2.3" stroke-linecap="round"><path d="M60 331h16m-16 6h16m-16 6h16"/></g>
+ <path d="m60 354 8 11 8-11Z" fill="#e5ddcc"/>
+ <path d="M89 338h23q7 0 7 7v14" stroke="#494c67" stroke-width="8"/>
+ <path d="M89 337h23q7 0 7 7v14" stroke="#edefff" stroke-width="5"/>
+ <rect x="114" y="351" width="10" height="17" rx="5" fill="url(#chrome)"/>
+</g></svg>

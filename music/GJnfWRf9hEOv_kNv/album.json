@@ -1,0 +1,28 @@
+{
+  "id": "GJnfWRf9hEOv_kNv",
+  "name": "Zephyr Caelum",
+  "revision": 1,
+  "openingKey": "ccb4d0cfab40b151",
+  "tracks": [
+    {
+      "key": "ccb4d0cfab40b151",
+      "date": "2026-12-22",
+      "duration": 76.042,
+      "bytes": 1825076,
+      "palette": [
+        41,
+        22,
+        51,
+        41,
+        18,
+        51
+      ]
+    }
+  ],
+  "editor": {
+    "x": "iwSTWTfycEeuAAZxEa4Mpxf7r7hMofj5sThiFNYCUCE",
+    "y": "E75NsdLNZOzTqHGy0L1zRMT9Wc_wWKLQlkO7_m3IWZY",
+    "iv": "sZSXuRJS-i3_V4QA",
+    "box": "NJKvXPT6h_zp9_v4kjebgvx6AMYSJazf0mf-gDmCA_H4eaQMigFzu2Mw43uvNGH0"
+  }
+}
