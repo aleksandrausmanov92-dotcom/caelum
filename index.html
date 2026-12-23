@@ -8,7 +8,7 @@
   <meta name="referrer" content="no-referrer">
   <title>sunR1se垃圾桶 · 印象曲</title>
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
-  <link rel="preload" as="image" href="./music/GJnfWRf9hEOv_kNv/ccb4d0cfab40b151.jpg" fetchpriority="high">
+  <link rel="preload" as="image" href="./music/GJnfWRf9hEOv_kNv/0acbefea2108fb93.jpg" fetchpriority="high">
 <style>
 /* The room is one continuous plate. Only small reflected lights use cover hues. */
 :root{
@@ -76,9 +76,9 @@ h1{display:flex;line-height:1.18;font-family:var(--serif);font-size:clamp(22px,2
 .skins,.share-button,.console,.placement,#received{background:linear-gradient(158deg,var(--flint),transparent 50%,var(--flint)),var(--glass);border:1px solid var(--line);box-shadow:inset 0 1px 0 var(--polish),inset 0 -1px 2px var(--flint),var(--soft);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
 .skins{border-radius:40px;padding:3px}
 .skins button{height:33px;min-width:4.25em;padding:0 .95em;border-radius:33px;letter-spacing:.04em;color:var(--muted);transition:box-shadow .18s}
-.skins [aria-pressed=true]{background:var(--foil);color:var(--button);box-shadow:0 1px 5px var(--dim),inset 0 1px 0 var(--polish)}
+.skins [aria-pressed=true]{background:var(--flint);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line);font-weight:650}
 .share-button{gap:.5em;height:41px;padding:0 1.32em;border-radius:40px;color:var(--ink)}
-.share-button .icon{width:1.23em;height:1.23em}
+
 .skins button:not([aria-pressed=true]):hover,.share-button:hover{color:var(--ink);background:var(--seat)}
 .player{
   flex:1 0 auto;width:var(--room);max-width:92vw;margin:0 auto;
@@ -194,8 +194,7 @@ input[type=range]::-moz-range-thumb{width:var(--handle);height:var(--handle);col
   .skins{padding:2px}
   .skins button{height:29px;padding:0 .51em;min-width:0;letter-spacing:0}
   .share-button{padding:0;width:35px;height:35px;border-radius:50%;justify-content:center}
-  .share-button .icon{width:17px;height:17px}
-  .share-button span:last-child{display:none}
+
   .player{
     width:min(94vw,640px);max-width:none;
     grid-template-areas:"stage" "console" "rack";grid-template-columns:100%;
@@ -299,6 +298,39 @@ html.skin-change #play,html.skin-change .round,html.skin-change .rename .icon,ht
 .listening-only #coverButton,.listening-only #rename{opacity:1}
 .listening-only .rename b{max-width:100%}
 @media(max-width:550px){#roomButton{min-height:22px}}
+/* The invitation is the sole coloured action in the header. */
+:root{--invite:#efd1a0}
+[data-skin=day]{--invite:#103bb1}
+[data-skin=velvet]{--invite:#ffc1ae}
+[data-skin=chess]{--invite:#e7ecf6}
+.share-button{height:40px;width:auto;justify-content:center;border:0;border-radius:40px;letter-spacing:.06em;padding:0 1.15em;white-space:nowrap;font-weight:550;color:var(--invite);background:var(--glass);box-shadow:inset 0 0 0 1px var(--invite),var(--soft)}
+.share-button:hover{color:var(--invite)}
+@media(min-resolution:2dppx){.share-button{box-shadow:inset 0 0 0 .65px var(--invite),var(--soft)}}
+#savePrompt{position:fixed;z-index:22;display:flex;justify-content:center;align-items:center;gap:11px;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:96vw;width:max-content;padding:3px 13px 3px 16px;background:var(--glass);color:var(--ink);font-size:13px;box-shadow:inset 0 0 0 1px var(--line),var(--soft);border-radius:26px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+#savePrompt button{min-height:38px;white-space:nowrap;color:var(--invite);font-weight:650}
+#savePrompt[hidden],#editCenter[hidden]{display:none}
+@media(max-width:760px),(max-width:1024px) and (orientation:portrait){
+  .share-button{padding:0 .96em;height:35px;font-size:13px}
+}
+@media(max-width:560px){
+  .topbar{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:7px 6px;align-items:center;padding-top:calc(env(safe-area-inset-top) + 10px);padding-bottom:6px}
+  .top-buttons{display:contents}
+  .topbar .identity{grid-area:1 / 1}
+  .topbar .share-button{grid-area:1 / 2;letter-spacing:.035em}
+  .topbar .skins{grid-area:2 / 1 / auto / 3;justify-self:center;width:min(78vw,320px);display:grid;grid-template-columns:repeat(4,1fr);font-size:12px}
+  .topbar .skins button{height:27px;padding:0}
+  .identity .eyebrow{font-size:8px;letter-spacing:.18em;margin-bottom:1px}
+  .topbar h1{font-size:clamp(16px,4.6vw,21px)}
+  .topbar h1.long-name{font-size:clamp(15px,4.25vw,19px)}
+  #savePrompt{font-size:clamp(11px,3.08vw,13px);padding:2px 11px;gap:5px}
+}
+@media(max-width:560px) and (max-height:720px){
+  .identity .eyebrow{display:none}
+  .topbar{padding-top:calc(5px + env(safe-area-inset-top));gap:4px 6px}
+  .topbar .share-button{height:32px;font-size:12px}
+}
+#received p{max-width:78vw}
+body.locked #savePrompt{display:none}
 
 /* A top-lit plinth in an 800 × 600 coordinate space. The contact shadow,
    stepped fascia, floating feet and record remain distinct surfaces. */
@@ -437,6 +469,10 @@ html.skin-change #play,html.skin-change .round,html.skin-change .rename .icon,ht
 .vacant .record:after{content:"轻点展架上的唱片";position:absolute;left:0;right:0;top:60%;color:#f3ebdd;font:500 clamp(11px,1.5em,17px)/1.55 var(--serif);letter-spacing:.11em}
 .vacant.holding .record:after{content:"轻点此处放下"}
 .vacant .record{font-size:inherit}
+#editCenter{position:absolute;left:calc(var(--cx) + var(--disc)*.167);top:64.5%;width:clamp(32px,5.3%,41px);aspect-ratio:1;display:grid;place-items:center;transform:translate(-50%,-50%);color:var(--ink);touch-action:manipulation;z-index:3}
+#editCenter svg{width:76%;height:76%;padding:14%;border-radius:50%;background:var(--card);box-shadow:0 0 0 1px var(--line),var(--soft);opacity:.85}
+#editCenter:hover svg,#editCenter:focus-visible svg{opacity:1}
+.holding #editCenter,.exchanging #editCenter,.vacant #editCenter{visibility:hidden;pointer-events:none}
 
 /* Each tier is a continuous material surface. A bay supplies its spotlight,
    jacket and name plate only. All empty space belongs to the same cabinet. */
@@ -554,7 +590,7 @@ html.skin-change #play,html.skin-change .round,html.skin-change .rename .icon,ht
 [data-skin=chess] .board:before{background:linear-gradient(140deg,#bfc6ce,#22262c 22%,#63696e 56%,#45484c)}
 [data-skin=chess] .board:after{box-shadow:0 .35em .3em #0c0d0f,inset 0 .1em #c0c6cc}
 [data-skin=chess] .reserve-label{border-radius:0;background:#18191d9c;box-shadow:0 0 0 .3em #0b0c0f,0 0 0 .42em #bcc0cb8c;border-color:#d8dce257}
-[data-skin=chess] .case:before,[data-skin=chess] .empty-jacket:before{position:absolute;content:"";inset:2%;border:.45em ridge #c3c6d1;box-shadow:0 .35em .4em #090a0bcc;transform:rotate(-9deg)}
+[data-skin=chess] .case:before{position:absolute;content:"";inset:2%;border:.45em ridge #c3c6d1;box-shadow:0 .35em .4em #090a0bcc;transform:rotate(-9deg)}
 /* The record leaving the sleeve is a transient overlay, with no hit targets. */
 .lifted{pointer-events:none;position:absolute;left:0;top:0;z-index:11;display:block;width:320px;height:320px;transform-origin:50% 50%;will-change:transform;isolation:isolate;font-size:6px}
 .lifted:before{position:absolute;content:"";inset:0;border-radius:50%;box-shadow:10px 24px 23px -5px #09070fa3,3px 7px 11px -4px #13111a8e;transition:opacity .2s}
@@ -622,8 +658,11 @@ html.skin-change #play,html.skin-change .round,html.skin-change .rename .icon,ht
   .rack,.rack.one-tier{height:min(24.6vh,292px)}
   .bay{width:calc(min(89.9vw,610px,56vh)/var(--cols))}
 }
-.solo.on-deck .engraved{pointer-events:auto;cursor:pointer}
-.solo.on-deck .edit-bay{display:grid}
+.on-deck .engraved{pointer-events:auto;cursor:pointer}
+.on-deck .edit-bay{display:none}
+.on-deck .empty-jacket{background:none;box-shadow:none;border:0;transform:none}
+.on-deck .case,.on-deck .album img{opacity:0}
+.on-deck .cradle{box-shadow:none;opacity:.38}
 
 .modal{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#0708119c;overscroll-behavior:contain;-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
 .dialog{
@@ -661,7 +700,7 @@ html.skin-change #play,html.skin-change .round,html.skin-change .rename .icon,ht
 #frameChoices [data-frame=gothic]{background:none}
 #frameChoices [data-frame=plain]{box-shadow:0 0 0 1px var(--line)}
 #frameChoices button[aria-pressed=true]{color:var(--ink);background:var(--flint);border-color:var(--polish)}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);padding:3px;margin:14px 0 17px;background:var(--alt);border:1px solid var(--hair);border-radius:40px;gap:2px}
+.tabs{display:grid;grid-template-columns:repeat(2,1fr);padding:3px;margin:14px 0 17px;background:var(--alt);border:1px solid var(--hair);border-radius:40px;gap:2px}
 .tabs button{font-size:clamp(12px,3.15vw,14px);color:var(--muted);white-space:nowrap;padding:8px 0;border-radius:40px}
 .tabs button[aria-pressed=true]{background:var(--foil);color:var(--button);font-weight:600}
 .mini{gap:14px}
@@ -707,12 +746,16 @@ html.skin-change #play,html.skin-change .round,html.skin-change .rename .icon,ht
 #ownerCode{letter-spacing:.09em}
 #ownerCode::placeholder{letter-spacing:0}
 #ownerStatus{color:var(--foil)}
+#revisePoster{font-size:13px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;min-height:32px;margin:6px auto 0}
+#posterStatus{margin-top:4px}
+#posterPanel:has(#revisePoster:not([hidden])) #poster{max-height:min(44vh,540px)}
+@media(max-height:685px){#posterPanel #poster{max-height:38vh}}
 
 </style>
 <script id="startup-album" type="application/json">{
   "id": "GJnfWRf9hEOv_kNv",
   "name": "Zephyr Caelum",
-  "revision": 1,
+  "revision": 2,
   "openingKey": "ccb4d0cfab40b151",
   "tracks": [
     {
@@ -727,7 +770,8 @@ html.skin-change #play,html.skin-change .round,html.skin-change .rename .icon,ht
         41,
         18,
         51
-      ]
+      ],
+      "coverKey": "0acbefea2108fb93"
     }
   ],
   "editor": {
@@ -1271,24 +1315,59 @@ async function bakeCrop(img,view) {
     throw Error('封面压缩失败，请换一张稍小的画稿');
   } finally {c.width=c.height=1;}
 }
+// The canvas is already rendered into sRGB with alpha disabled. Some
+// browsers include a 450+ byte ICC profile, larger than the whole portrait.
+// Keep the original VP8 bitstream untouched in a simple WebP container.
+function webpPortrait(data){
+  if(!data.startsWith('data:image/webp;base64,'))return data;
+  const src=atob(data.slice(data.indexOf(',')+1));
+  if(src.slice(12,16)!=='VP8X'||src.charCodeAt(20)!==32)return data;
+  const read=i=>src.charCodeAt(i)+src.charCodeAt(i+1)*256+src.charCodeAt(i+2)*65536+src.charCodeAt(i+3)*16777216;
+  for(let i=12;i+8<src.length;){
+    const n=read(i+4),end=i+8+n+(n%2);
+    if(src.slice(i,i+4)==='VP8 '&&end===src.length){
+      const count=end-i+4;
+      const size=String.fromCharCode(count&255,count>>8&255,count>>16&255,count>>24&255);
+      return 'data:image/webp;base64,'+btoa('RIFF'+size+'WEBP'+src.slice(i));
+    }
+    i=end;
+  }
+  return data;
+}
 async function shrinkForLink(src, limit, full=false) {
   const img=await loadImage(src);
-  const c=document.createElement('canvas');
+  const c=document.createElement('canvas'),pyramid=[img];
   try {
+    // WebViews differ in large downscale filtering. Halve in steps to
+    // prevent fine hair and line art from breaking into blocky thumbnails.
+    while(pyramid[pyramid.length-1].width>90&&!full){
+      const previous=pyramid[pyramid.length-1],layer=document.createElement('canvas');
+      layer.width=layer.height=Math.ceil(Math.min(previous.width,previous.height)/2);
+      const brush=layer.getContext('2d',{alpha:false});brush.imageSmoothingQuality='high';
+      drawSquare(brush,previous,0,0,layer.width);
+      pyramid.push(layer);
+    }
     const ctx=c.getContext('2d',{alpha:false});
     const tests=full ? [[800,.86],[640,.82],[480,.72],[380,.66],[300,.57],[220,.46]]
       : [[256,.82],[208,.72],[176,.61],[160,.57],[144,.57],[128,.55],[112,.52],[96,.46],
-        [88,.39],[80,.33],[80,.25],[72,.28],[64,.32],[64,.25],[64,.16],[56,.14],[48,.12]];
+        [88,.39],[80,.33],[80,.25],[72,.28],[64,.32],[64,.25],[64,.16],[56,.18],[48,.19],[44,.18],[40,.17],[36,.16],[32,.16],[28,.2],[24,.2],[20,.2]];
     for (const [edge,q] of tests) {
       c.width=c.height=Math.min(edge,img.width,img.height);
       ctx.imageSmoothingQuality='high';
-      drawSquare(ctx,img,0,0,c.width);
+      let source=img;
+      for(const layer of pyramid)if(layer.width>=c.width)source=layer;
+      drawSquare(ctx,source,0,0,c.width);
       let data=c.toDataURL(full?'image/jpeg':'image/webp',q);
       if (/^data:image\/png/.test(data)) data=c.toDataURL('image/jpeg',q);
-      if (data.length <= limit) return data;
+      if (!full&&data.length<=limit+1250)data=webpPortrait(data);
+      if (data.length-18 <= limit) return data;
+      if (!full&&limit<590&&data.startsWith('data:image/jpeg'))break;
     }
     return null;
-  } finally { c.width=c.height=1; }
+  } finally {
+    c.width=c.height=1;
+    for(const layer of pyramid.slice(1))layer.width=layer.height=1;
+  }
 }
 
 // Keep the source coordinates under the fingers stationary as the scale changes.
@@ -1438,7 +1517,7 @@ return {frameArt,setFrame,printFrame};
 })();
 oc.share=(()=>{
 const {MAX_NAME, MAX_TITLE, MAX_QUOTE, cleanText, frameId}=oc.core;
-const {imageInfo,shrinkForLink}=oc.image;
+const {imageInfo,shrinkForLink,loadImage,drawSquare}=oc.image;
 
 const LIMIT=1900, LARGE_LIMIT=7600, CLOUD_LIMIT=390000;
 const encoder=new TextEncoder(), decoder=new TextDecoder();
@@ -1458,9 +1537,59 @@ function checksum(str) {
   for(let i=0;i<str.length;i++) h=Math.imul(h^str.charCodeAt(i),0x01000193);
   return (h>>>0).toString(36);
 }
+// A tiny, self-contained preview for engines without a WebP encoder.
+// Sixteen luminance steps per pixel and one chroma pair per 4×4 block.
+// Decode only a small square. The uncropped source stays on the owner's device.
+async function previewImage(url,limit) {
+  const img=await loadImage(url);
+  const edge=Math.min(64,4*Math.floor(Math.sqrt((Math.floor((limit-1)*.75)-1)*16/9)/4));
+  if(!Number.isFinite(edge)||edge<12)return '';
+  const c=document.createElement('canvas');
+  c.width=c.height=edge;
+  try{
+    const ctx=c.getContext('2d',{alpha:false});
+    ctx.imageSmoothingQuality='high';drawSquare(ctx,img,0,0,edge);
+    const px=ctx.getImageData(0,0,edge,edge).data;
+    const raw=new Uint8Array(1+edge*edge*9/16);
+    raw[0]=edge;
+    const nibble=x=>Math.max(0,Math.min(15,Math.round(x)));
+    for(let y=0,k=1;y<edge;y+=4)for(let x=0;x<edge;x+=4){
+      let u=0,v=0;
+      for(let j=0;j<16;j++){
+        const p=4*((y+(j>>2))*edge+x+(j&3));
+        const r=px[p],g=px[p+1],b=px[p+2],l=.299*r+.587*g+.114*b;
+        raw[k+(j>>1)]|=nibble(l/17)<<((j&1)*4);
+        u+=(b-l)*.564;v+=(r-l)*.713;
+      }
+      raw[k+8]=(nibble(8+u/256)<<4)|nibble(8+v/256);k+=9;
+    }
+    return 'r'+encode(raw);
+  }finally{c.width=c.height=1;}
+}
+function restorePreview(raw) {
+  const edge=raw[0];
+  if(edge%4||edge<12||edge>64||raw.length!==1+edge*edge*9/16)throw Error('无效的封面预览');
+  const c=document.createElement('canvas');
+  c.width=c.height=edge;
+  try{
+    const ctx=c.getContext('2d'),img=ctx.createImageData(edge,edge);
+    for(let y=0,k=1;y<edge;y+=4)for(let x=0;x<edge;x+=4){
+      const u=((raw[k+8]>>4)-8)*16,v=((raw[k+8]&15)-8)*16;
+      for(let j=0;j<16;j++){
+        const p=4*((y+(j>>2))*edge+x+(j&3));
+        const l=((raw[k+(j>>1)]>>((j&1)*4))&15)*17;
+        img.data[p]=l+1.403*v;img.data[p+1]=l-.344*u-.714*v;img.data[p+2]=l+1.773*u;img.data[p+3]=255;
+      }
+      k+=9;
+    }
+    ctx.putImageData(img,0,0);
+    return c.toDataURL('image/jpeg',.96);
+  }finally{c.width=c.height=1;}
+}
 function sourceFromString(str) {
   if(!str) return '';
   const kind=str[0], data=str.slice(1);
+  if(kind==='r')return restorePreview(decode(data));
   const info=imageInfo(decode(data));
   if(!['j','w'].includes(kind) || !info || info.type!==(kind==='w'?'webp':'jpeg') ||
      !info.width || info.width>1000 || info.width!==info.height) throw Error('分享封面无效');
@@ -1490,8 +1619,9 @@ async function pack(id,edits,capacity,full=false) {
     const per=Math.floor((capacity-body.length)/(images.length-i))-4;
     if(per<130)return null;
     const data=await shrinkForLink(url,per,full);
-    if(!data)return null;
-    body+='.'+packImage(data);
+    const packed=data?packImage(data):full?'':await previewImage(url,per);
+    if(!packed||packed.length>per)return null;
+    body+='.'+packed;
   }
   return body.length<=capacity?body:null;
 }
@@ -1527,25 +1657,152 @@ async function authenticate(id,body,signingKey){
   const s=await crypto.subtle.sign(signature,signingKey,signedBytes(id,body));
   return body+'~'+encode(new Uint8Array(s));
 }
+async function verifySignature(editor,id,data,bytes){
+  const {x,y}=editor;
+  const key=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x,y},curve,false,['verify']);
+  if(!await crypto.subtle.verify(signature,key,bytes,signedBytes(id,data)))throw Error('无法核对这次分享');
+}
 async function verified(body,id,count,editor){
   if(!editor)return unpack(body,id,count);
   const [data,stamp,...other]=body.split('~');
   if(!stamp||other.length||stamp.length!==86||!globalThis.crypto?.subtle)throw Error('分享缺少客户签名');
-  const {x,y}=editor;
-  const key=await crypto.subtle.importKey('jwk',{kty:'EC',crv:'P-256',x,y},curve,false,['verify']);
-  if(!await crypto.subtle.verify(signature,key,decode(stamp),signedBytes(id,data)))throw Error('无法核对这次分享');
+  await verifySignature(editor,id,data,decode(stamp));
   return unpack(data,id,count);
 }
-async function simpleLink(base,id,edits,large=false,signingKey) {
-  const limit=large?LARGE_LIMIT:LIMIT;
-  const url=new URL(base.href);
-  const body=await authenticate(id,await pack(id,edits,limit-url.href.length-20-(signingKey?87:0)),signingKey);
-  if(body===null) return '';
-  if(body){
-    url.searchParams.set('mix',checksum(body));
-    url.hash='m1.'+body;
+// The QR alphanumeric mode packs two binary bytes into three URL-safe
+// characters. This leaves more space for the face while keeping H correction.
+// Fields are bounded plain UTF-8 text and a small raster, never a source URL.
+const alphabet='0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ*$-.:';
+const styles=['gothic','plain','tarot','book','silver'];
+function encodePortrait(source){
+  let code='P2';
+  for(let i=0;i<source.length;i+=2){
+    let n=i+1<source.length?source[i]*256+source[i+1]:source[i];
+    for(let j=0;j<(i+1<source.length?3:2);j++){
+      code+=alphabet[n%41];n=Math.floor(n/41);
+    }
   }
-  return url.href.length<=limit?url.href:'';
+  return code+'Z';
+}
+function decodePortrait(code){
+  if(code.length>1790||!/^P2[A-Z0-9*$.:_-]+Z$/.test(code))throw Error('二维码内容不完整');
+  const words=code.slice(2,-1),out=[];
+  for(let i=0;i<words.length;i+=3){
+    const size=Math.min(words.length-i,3);
+    let n=0;
+    for(let j=size-1;j>=0;j--){
+      const k=alphabet.indexOf(words[i+j]);
+      if(k<0)throw Error('二维码内容无效');
+      n=n*41+k;
+    }
+    if(size<2||n>(size===3?65535:255))throw Error('二维码内容无效');
+    if(size===3)out.push(n>>8);
+    out.push(n&255);
+  }
+  return Uint8Array.from(out);
+}
+function portraitURL(base,code){
+  const dest=new URL(base.href);
+  dest.searchParams.set('mix',checksum(code));
+  dest.hash=code;
+  return dest.href;
+}
+async function portrait(base,id,edits,index,key,capacity=438){
+  const e=edits[index];
+  const fields=[cleanText(e.title),cleanText(e.quote,MAX_QUOTE),cleanText(edits[0]?.room,MAX_NAME)].map(s=>encoder.encode(s));
+  const head=[index>>8,index&255,styles.indexOf(frameId(e.frame)),...fields.map(t=>t.length),...fields[0],...fields[1],...fields[2]];
+  if(index>65535)return '';
+  for(const size of [capacity,525,643,887,1180]){
+    const budget=Math.floor((size-base.href.length-30)*32/33)-head.length-1-(key?64:0);
+    if(budget<158)continue;
+    const limit=Math.floor(budget*4/3)-2;
+    const raw=await shrinkForLink(e.src,limit);
+    const img=raw?packImage(raw):await previewImage(e.src,limit);
+    if(!img)continue;
+    const body=new Uint8Array([...head,img.charCodeAt(0),...decode(img.slice(1))]);
+    const mark=key?new Uint8Array(await crypto.subtle.sign(signature,key,signedBytes(id,'p2.'+encode(body)))):new Uint8Array();
+    return encodePortrait(new Uint8Array([...body,...mark]));
+  }
+  return '';
+}
+async function openPortrait(code,id,count,editor){
+  const packed=decodePortrait(code),body=editor?packed.slice(0,-64):packed;
+  if(body.length<12)throw Error('封面数据缺失');
+  if(editor){
+    await verifySignature(editor,id,'p2.'+encode(body),packed.slice(-64));
+  }
+  const [hi,lo,frame,a,b,c]=body,index=(hi<<8)+lo;
+  if(index>=count||!styles[frame]||6+a+b+c+1>=body.length)throw Error('找不到这张唱片');
+  const field=(start,n,max)=>cleanText(decoder.decode(body.subarray(start,start+n)),max);
+  const result=Array.from({length:count},()=>({})),offset=6+a+b+c;
+  const src=sourceFromString(String.fromCharCode(body[offset])+encode(body.subarray(offset+1)));
+  if(!src)throw Error('未读到封面');
+  result[index]={title:field(6,a,MAX_TITLE),quote:field(6+a,b,MAX_QUOTE),frame:styles[frame],src};
+  result[0].room=field(6+a+b,c,MAX_NAME);
+  return result;
+}
+function signedURL(base,body){
+  const u=new URL(base.href);
+  u.searchParams.delete('mix');u.hash='';
+  if(body){
+    u.searchParams.set('mix',checksum(body));
+    u.hash='m1.'+body;
+  }
+  return u.href;
+}
+// The poster carries a separately signed crop of the featured track, not
+// its editable master and not the other tracks' private customisations.
+async function portable(base,id,edits,index,key) {
+  const single=edits.map((e,i)=>i===index?e:i===0?{room:e.room}:{});
+  for(const limit of [493,723,958,1190]){
+    const data=await pack(id,single,limit-base.href.length-20-(key?87:0));
+    if(data!==null)return authenticate(id,data,key);
+  }
+  return null;
+}
+async function posterLink(base,id,edits,index,signingKey,received,editor,capacity){
+  if(received){
+    const raw=received.hash.slice(1);
+    if(raw.startsWith('h1.')||raw.startsWith('P2')){
+      const relay=new URL(base.href);
+      relay.searchParams.set('mix',received.searchParams.get('mix'));
+      relay.hash=raw;
+      return relay.href;
+    }
+    // A recipient may forward an already signed snapshot. They cannot
+    // mint a different edition of a room that has an owner.
+    const [main,mini]=raw.slice(3).split('!');
+    const body=mini||main;
+    const link=signedURL(base,body);
+    if(link.length>1210)return '';
+    if(mini){
+      const data=await verified(body,id,edits.length,editor);
+      if(edits[index].src&&!data[index].src)return '';
+    }
+    return link;
+  }
+  if(edits[index]?.src){
+    const code=await portrait(base,id,edits,index,signingKey,capacity);
+    if(code)return portraitURL(base,code);
+  }
+  const body=await portable(base,id,edits,index,signingKey);
+  return body===null?'':signedURL(base,body);
+}
+async function simpleLink(base,id,edits,large=false,signingKey,index=0) {
+  const limit=large?LARGE_LIMIT:LIMIT;
+  const margin=limit-base.href.length-20-(signingKey?87:0);
+  let body=await pack(id,edits,margin);
+  if(body===null)return '';
+  let mini='';
+  if(body&&edits.some(e=>e.src)&&base.href.length+body.length+(signingKey?107:20)>1200){
+    const compact=await portable(base,id,edits,index,signingKey);
+    if(compact){
+      const rich=await pack(id,edits,margin-compact.length-1);
+      if(rich){body=rich;mini='!'+compact;}
+    }
+  }
+  const link=signedURL(base,(await authenticate(id,body,signingKey))+mini);
+  return link.length<=limit?link:'';
 }
 async function storageFetch(service,ext,init) {
   const ctrl=new AbortController();
@@ -1579,10 +1836,16 @@ async function sharedEdits(url,id,count,service,editor) {
   const ref=url.searchParams.get('mix');
   if(ref===null)return null;
   const hash=url.hash.slice(1);
+  if(hash.startsWith('P2')){
+    if(checksum(hash)!==ref)throw Error('二维码被截断');
+    return openPortrait(hash,id,count,editor);
+  }
   if(hash.startsWith('m1.') && hash.length<=LARGE_LIMIT){
     const body=hash.slice(3);
     if(checksum(body)!==ref)throw Error('链接被截断');
-    return verified(body,id,count,editor);
+    const [original,mini,...extra]=body.split('!');
+    if(extra.length||mini==='')throw Error('链接被截断');
+    return verified(original,id,count,editor);
   }
   if(service&&/^h[a-z0-9]{32}$/.test(ref)&&/^h1\.[\w-]{43}\.[\w-]{16}$/.test(hash)){
     const [,a,b]=hash.split('.');
@@ -1689,7 +1952,7 @@ async function openOwner(row,code){
   }finally{new Uint8Array(privateBytes).fill(0);}
 }
 
-return {hasEdition,simpleLink,fullLink,sharedEdits,readLocal,saveLocal,remembered,remember,openOwner};
+return {hasEdition,posterLink,simpleLink,fullLink,sharedEdits,readLocal,saveLocal,remembered,remember,openOwner};
 })();
 oc.editor=(()=>{
 const {FRAMES,MAX_TITLE,MAX_QUOTE,pad,cleanText,frameId}=oc.core;
@@ -1768,7 +2031,7 @@ function createEditor({at,defaultArt,commit,blocked,proof}){
     image.removeAttribute('src');
     updateCount();frames(draft.frame);
     save.textContent=proof?'应用到预览':'保存修改';
-    $('#editHint').textContent=proof?'本次为工作台试听，刷新后恢复交付版本。':'保存在当前浏览器。点分享即可把这一版发给朋友。';
+    $('#editHint').textContent=proof?'本次为工作台试听，刷新后恢复交付版本。':'保存在当前浏览器。用「生成专属海报」分享这一版。';
     $('#editTitle').textContent='编辑唱片';
     $('#editNo').textContent='NO. '+pad(n+1);
     showModal('#editDialog',focusTitle?'#songTitle':'#pick');
@@ -1842,7 +2105,7 @@ function createRack({row,player,deck,disc,paint,labelText,current,install,canPic
   const el=s=>document.querySelector(s);
   const holder=el('#albums'),stage=el('#placement'),tip=el('#placementText');
   const mobile=matchMedia('(max-width: 760px), (max-width: 1024px) and (orientation: portrait)'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-  const stock=[],loose=new Set(),solo=row.tracks.length===1;
+  const stock=[],loose=new Set();
   let parked=false;
   const mounted=i=>!parked&&i===current();
   let picked=null,gesture=null,busy=false,blocked=null,ignoreUntil=0,layoutKey='',scrollFrame=0;
@@ -1880,23 +2143,19 @@ function createRack({row,player,deck,disc,paint,labelText,current,install,canPic
     const year=birthday(r.date);
     const picture='<span class="sleeve picture"><img draggable="false" alt=""></span>';
     bay.innerHTML=spot+'<button class="album" type="button"><span class="case"><span class="side-disc"></span>'+
-      picture+'</span></button><button class="empty-jacket" aria-label="编辑当前唱片">'+picture+'</button>'+
+      picture+'</span></button><button type="button" class="empty-jacket" aria-label="暂停并归还唱片"></button>'+
       '<button class="edit-bay" type="button">'+icon('edit')+'</button>'+
       '<span class="engraved"><span class="serial"></span><time></time><span class="empty-tag">在唱机上</span></span>';
-    for(const selector of ['.edit-bay','.empty-jacket']){
-      const editBtn=bay.querySelector(selector);
-      editBtn.setAttribute('aria-label','编辑第 '+(i+1)+' 张唱片');
-      editBtn.title='编辑封面和歌名';
-      editBtn.onclick=e=>{e.stopPropagation();if(!busy&&!gesture&&canPick())edit(i);};
-    }
-    if(solo){
-      const jacket=bay.querySelector('.empty-jacket'),tag=bay.querySelector('.engraved');
-      bay.classList.add('solo');
-      jacket.title='暂停并收回唱片';
-      jacket.setAttribute('aria-label',jacket.title);
-      bay.querySelector('.empty-tag').textContent='点此归架';
-      jacket.onclick=tag.onclick=e=>{e.stopPropagation();shelve();};
-    }
+    const editBtn=bay.querySelector('.edit-bay');
+    editBtn.setAttribute('aria-label','编辑第 '+(i+1)+' 张唱片');
+    editBtn.title='编辑封面和歌名';
+    editBtn.onclick=e=>{e.stopPropagation();if(!busy&&!gesture&&canPick())edit(i);};
+    // Keep the actual bay empty. Its brass plate is also a return target.
+    const jacket=bay.querySelector('.empty-jacket'),tag=bay.querySelector('.engraved');
+    jacket.title='暂停并归还第 '+(i+1)+' 张唱片';
+    jacket.setAttribute('aria-label',jacket.title);
+    bay.querySelector('.empty-tag').textContent='点此归架';
+    jacket.onclick=tag.onclick=e=>{e.stopPropagation();if(mounted(i))shelve();};
     bay.querySelector('.serial').textContent=pad(i+1);
     const date=bay.querySelector('time');
     date.textContent=year||formatDate(r.date);
@@ -2133,7 +2392,7 @@ function createRack({row,player,deck,disc,paint,labelText,current,install,canPic
   // A customer with one commission can return the disc, then take it again.
   // This uses the real record and its existing audio position, never a duplicate.
   async function shelve(){
-    if(!solo||parked||busy||picked||gesture||!canPick())return;
+    if(parked||busy||picked||gesture||!canPick())return;
     busy=true;onShelve();
     const object=liftCurrent(current(),sizeOf(disc));
     parked=true;state();
@@ -2257,7 +2516,7 @@ async function transferFrames(worker,blob,dest,sizes,done) {
 function verifyCode(blob,dest,signal,delivery=false){
   return new Promise(resolve=>{
     if(signal?.aborted||typeof Worker==='undefined'){resolve([]);return;}
-    const sizes=delivery?[[1440,null],[1080,.78],[720,.64],[432,.56]]:[[1080,null],[720,.68],[432,.55]];
+    const sizes=delivery?[[1440,null],[1080,.78],[720,.64],[432,.56]]:[[1080,null],[720,.68],[432,.55],...(dest.includes('#P2')?[[540,.65]]:[])];
     let worker,timer,done=false;
     function cancel(){end([]);}
     function end(checks){
@@ -2272,7 +2531,7 @@ function verifyCode(blob,dest,signal,delivery=false){
     try{
       worker=new Worker(new URL('./lib/check-worker.js',document.baseURI));
       signal?.addEventListener('abort',cancel,{once:true});
-      timer=setTimeout(cancel,5600);
+      timer=setTimeout(cancel,16000);
       worker.onerror=e=>{e.preventDefault();cancel();};
       if(typeof OffscreenCanvas==='undefined'||typeof createImageBitmap==='undefined')fallback();
       else{
@@ -4583,7 +4842,9 @@ function finderPenalty(grid){
 }
 let lastMatrix;
 function codeMatrix(url,variant=0) {
-  if(typeof url!=='string'||url.length>320||/[^!-~]/.test(url))throw Error('网址过长或格式异常，请用固定入口的短网址');
+  const marker=typeof url==='string'?url.indexOf('#P2'):-1;
+  const compact=marker>0&&/[?&]mix=[a-z0-9]+#P2[A-Z0-9*$.:~-]+Z$/.test(url);
+  if(typeof url!=='string'||url.length>(compact?1790:/[?&]mix=[a-z0-9]+#m1\./.test(url)?1210:320)||/[^!-~]/.test(url))throw Error('网址过长或格式异常，请用固定入口的短网址');
   if(lastMatrix?.url===url&&lastMatrix.variant===variant)return lastMatrix.value;
   // Sometimes all eight masks of one segment have a fourth finder-like
   // patch. Try legal byte-segment boundaries before accepting that risk.
@@ -4593,9 +4854,18 @@ function codeMatrix(url,variant=0) {
   if(variant)parts.unshift(Math.floor(url.length*(variant===1 ? .36:.61)));
   for(const split of parts){
     if(split>=url.length)continue;
-    const code=qrcode(0,'H');
-    if(split)code.addData(url.slice(0,split),'Byte');
-    code.addData(url.slice(split),'Byte');
+    const encoded=marker+1+Math.ceil((url.length-marker-1)*11/16);
+    const code=qrcode(compact&&encoded>325&&encoded<=433?22:0,'H');
+    if(compact){
+      code.addData(url.slice(0,marker+1),'Byte');
+      const text=url.slice(marker+1);
+      const at=split>marker+1?split-marker-1:split;
+      if(at)code.addData(text.slice(0,at),'Alphanumeric');
+      code.addData(text.slice(at),'Alphanumeric');
+    }else{
+      if(split)code.addData(url.slice(0,split),'Byte');
+      code.addData(url.slice(split),'Byte');
+    }
     code.make(finderPenalty);
     const n=code.getModuleCount();
     const grid=Array.from({length:n},(_,r)=>Array.from({length:n},(_,c)=>code.isDark(r,c)));
@@ -4615,8 +4885,9 @@ function drawCode(ctx,url,cx,cy,area,ink,variant=0) {
   // Keep module edges on integer pixels at 100%, 75%, 50% and 25%.
   // Common chat resizes of a 1440px poster are 1080, 720 and 360px.
   const cell=maxCell>=12 ? maxCell-maxCell%4 : maxCell;
-  if(cell<5)throw Error('二维码太密，请缩短入口网址');
-  const x=4*Math.floor((cx-n*cell/2)/4),y=4*Math.floor((cy-n*cell/2)/4);
+  if(cell<4)throw Error('二维码太密，请缩短入口网址');
+  const unit=cell===5?5:cell===6?6:4;
+  const x=unit*Math.round((cx-n*cell/2)/unit),y=unit*Math.round((cy-n*cell/2)/unit);
   ctx.fillStyle='white';
   ctx.fillRect(x-5*cell,y-5*cell,(n+10)*cell,(n+10)*cell);
   for(let r=0;r<n;r++) for(let c=0;c<n;c++){
@@ -4692,7 +4963,7 @@ async function deliveryCard({src,name,url,placement=0}) {
 }
 
 // The print has its own fixed coordinate system. It never captures the DOM
-// or the current viewport, and never includes a cover payload in the QR.
+// or the current viewport. The QR stores only a bounded, read-only snapshot.
 const serif='"Baskerville","Times New Roman","Songti SC","Noto Serif CJK SC","STSong","SimSun",serif';
 const starPath='M0 -1C.06 -.19 .15 -.07 .75 0C.15 .07 .06 .19 0 1C-.06 .19 -.15 .07 -.75 0C-.15 -.07 -.06 -.19 0 -1';
 function star(c,x,y,r){
@@ -4771,24 +5042,28 @@ function light(c,x,y,r,color,alpha){
   g.addColorStop(0,color);g.addColorStop(1,clearColor(color));
   c.globalAlpha=alpha;c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.restore();
 }
-function printedQR(c,url,t,placement=0) {
+function printArea(url,placement){
   const cells=codeMatrix(url,placement).n+10;
-  // A 9px module stays on a 3px grid on a 360px copy. Keep the quiet
-  // margin for larger symbols and vary both axes for retried checks.
-  const cap=placement===1?458:cells<=51?473:531;
-  const cell=Math.max(5,Math.min(11,Math.floor(cap/cells)));
+  // A 5px module survives a 432px chat preview on an exact 2px grid.
+  // Use more of the page for a signed cover than for a plain delivery URL.
+  const cap=cells>106?740:placement===1?482:cells<=51?473:535;
+  const cell=Math.max(4,Math.min(11,Math.floor(cap/cells)));
   const square=Math.max(454,cells*cell);
-  const cx=998-square/2+(placement===1?6:placement===2?-5:0);
-  const cy=square>506?1232:1235+(placement===1?-5:placement===2?6:0);
+  return {square,top:Math.min(953,1495-square)};
+}
+function printedQR(c,url,t,placement,area) {
+  const {square}=area;
+  const offset=square===690?5:placement===1?5:placement===2?-5:0;
+  const cx=995-square/2+offset;
+  const cy=1492-square/2-offset;
   c.save();c.strokeStyle=t['--foil'];c.lineWidth=1;
   c.strokeRect(cx-square/2-7,cy-square/2-7,square+14,square+14);
   c.fillStyle='white';c.fillRect(cx-square/2-2,cy-square/2-2,square+4,square+4);
   const qr=drawCode(c,url,cx,cy,square,t['--qr-ink'],placement);
   c.restore();
-  // A decoded print must have all five white quiet-zone modules intact.
   return qr.x-5*qr.cell;
 }
-async function collectorPrint({src,name,title='',number=1,url,skin,layout='vinyl',date='',frame,quote='',placement=0}) {
+async function collectorPrint({src,name,title='',number=1,url,skin,date='',frame,quote='',placement=0}) {
   skin=skinId(skin);
   const [img,plate]=await Promise.all([loadImage(src),
     loadImage(new URL('./assets/'+skin+'.jpg',document.baseURI).href).catch(()=>null)]);
@@ -4796,7 +5071,7 @@ async function collectorPrint({src,name,title='',number=1,url,skin,layout='vinyl
   const canvas=document.createElement('canvas');
   canvas.width=1080;canvas.height=1600;
   const c=canvas.getContext('2d',{alpha:false}),n=pad(number);
-  const ticket=layout==='ticket',day=skin==='day';
+  const day=skin==='day';
   const stamp=date?formatDate(date):'';
   name=cleanText(name);title=cleanText(title);quote=cleanText(quote,MAX_QUOTE);
   const heading=title?'《'+title+'》':name;
@@ -4820,62 +5095,33 @@ async function collectorPrint({src,name,title='',number=1,url,skin,layout='vinyl
     c.strokeRect(38,38,1004,1524);c.lineWidth=.8;c.strokeRect(46,46,988,1508);c.restore();
     c.fillStyle=foil;c.strokeStyle=foil;
     for(const x of [42,1038])for(const y of [42,1558])star(c,x,y,17);
-    if(!ticket){
-      star(c,102,114,29);
-      type(c,'OC   /   VINYL   COLLECTION',140,114,26,foil);
-      type(c,'No. '+n,991,112,43,foil,'right');
-      c.save();c.globalAlpha=.49;
-      for(let i=0;i<2;i++)ring(c,625,544,381+i*7);
-      c.lineWidth=.64;ring(c,625,544,405);
-      c.restore();
-      paintVinyl(c,657,556,345,skin,t['--prime'],foil);
-      c.save();c.shadowColor=day?'#18203c73':'#08040acf';c.shadowBlur=37;c.shadowOffsetX=14;c.shadowOffsetY=21;
-      await printFrame(c,img,101+nudge,178,572,frame,skin);
-      c.restore();
-      c.fillStyle=foil;star(c,870,233,25);star(c,913,268,9);
-      c.strokeStyle=foil;c.lineWidth=1.2;line(c,82,501,937);line(c,579,998,937);star(c,540,937,14);
-      const left=printedQR(c,url,t,placement),w=Math.min(452,left-119);
-      type(c,'黑 胶 典 藏   /   '+stamp,86,1038,24,foil,'left',w,sans,500);
-      typeset(c,heading,80,1079,w,quote?151:198,65,ink,false,600);
-      typeset(c,quote,86,1231,w,125,32,muted);
-      if(title)typeset(c,name,86,1367,w,60,35,foil);
-      type(c,'扫码收听   /   PLAY',87,1460,23,muted,'left',w,sans);
-    }else{
-      // Sparse guilloché behind the portrait keeps the caption field clear.
-      c.save();c.translate(540,492);c.strokeStyle=foil;c.globalAlpha=day ? .34:.44;
-      for(let k=0;k<9;k++){
-        c.beginPath();c.ellipse(0,0,367-k*3,186+k*2,(k-4)*.134,0,2*Math.PI);c.stroke();
-      }
-      c.globalAlpha=.69;c.fillStyle=foil;
-      for(const sign of [-1,1]){
-        star(c,sign*327,0,16);star(c,sign*277,-136,9);star(c,sign*277,136,9);
-      }
-      c.restore();
-      c.strokeStyle=foil;c.fillStyle=foil;star(c,540,87,18);line(c,90,499,87);line(c,581,990,87);
-      type(c,'首 演 纪 念',540,142,48,ink,'center',780,serif,600);
-      type(c,'P R E M I E R E     ·     A D M I T   O N E',540,195,21,foil,'center');
-      c.save();c.shadowColor='#0d081165';c.shadowBlur=32;c.shadowOffsetY=18;
-      await printFrame(c,img,328+nudge,232,424,frame,skin);c.restore();
-      c.save();c.translate(135,499);c.rotate(-Math.PI/2);
-      type(c,'O C     /     A R C H I V E     —     N °   '+n,0,0,23,foil,'center',519);c.restore();
-      c.save();c.translate(945,499);c.rotate(Math.PI/2);
-      type(c,stamp.split('').join(' ')+'     ·     P R E M I E R E',0,0,23,foil,'center',519);c.restore();
-      typeset(c,heading,540,765,870,quote?101:156,53,ink,true,600);
-      typeset(c,quote,540,862,857,70,28,muted,true);
-      c.save();c.lineWidth=1.5;c.setLineDash([5,8]);line(c,75,1005,947);c.restore();
-      for(const x of [42,1038]){
-        c.fillStyle=t['--bg'];ring(c,x,947,29,true);
-        c.strokeStyle=foil;c.beginPath();const side=x===42?-.5:.5;
-        c.arc(x,947,29,side*Math.PI,(side+1)*Math.PI);c.stroke();
-      }
-      const left=printedQR(c,url,t,placement),w=Math.min(418,left-144);
-      type(c,'典藏编号   /   SERIAL',97,1044,24,muted,'left',w,sans);
-      type(c,'Nº '+n,92,1125,95,foil,'left',w);
-      line(c,97,97+w,1190);
-      type(c,stamp,97,1246,49,ink,'left',w);
-      typeset(c,name,97,1295,w,86,38,ink);
-      type(c,'扫码收听   /   SCAN TO PLAY',97,1434,23,muted,'left',w,sans);
-    }
+    const area=printArea(url,placement),rule=area.top-27;
+    star(c,102,108,29);
+    type(c,'OC   /   VINYL   COLLECTION',140,108,26,foil);
+    type(c,'No. '+n,991,106,43,foil,'right');
+    const scale=Math.min(1,(rule-136)/797);
+    c.save();c.translate(540,135);c.scale(scale,scale);c.translate(-540,-135);
+    c.save();c.globalAlpha=.49;
+    for(let i=0;i<2;i++)ring(c,625,534,381+i*7);
+    c.lineWidth=.64;ring(c,625,534,405);
+    c.restore();
+    paintVinyl(c,657,546,345,skin,t['--prime'],foil);
+    c.save();c.shadowColor=day?'#18203c73':'#08040acf';c.shadowBlur=37;c.shadowOffsetX=14;c.shadowOffsetY=21;
+    await printFrame(c,img,101+nudge,175,572,frame,skin);
+    c.restore();
+    c.fillStyle=foil;star(c,870,226,25);star(c,913,261,9);
+    c.restore();
+    c.strokeStyle=foil;c.lineWidth=1.2;line(c,82,501,rule);line(c,579,998,rule);star(c,540,rule,14);
+    const left=printedQR(c,url,t,placement,area),w=Math.min(452,left-114);
+    const section=rule+55,body=1394-section;
+    type(c,'首 演   /   '+stamp,86,section+15,25,foil,'left',w,sans);
+    const tall=body>465;
+    const cap=title?(tall?92:76):0,space=body-55-cap;
+    const h=quote?Math.round(space*.49):space;
+    typeset(c,heading,82,section+51,w,h,64,ink,false,600);
+    if(quote)typeset(c,quote,86,section+55+h,w,space-h,32,muted);
+    if(title)typeset(c,name,86,1399-cap,w,cap,35,foil);
+    type(c,'扫码收听   /   PLAY',87,1458,23,muted,'left',w,sans);
     type(c,'Produced by sunR1se垃圾桶 · 印象曲定制',540,1527,22,muted,'center',900,sans,450);
     return await blobOf(canvas);
   }finally{canvas.width=canvas.height=1;}
@@ -4892,7 +5138,7 @@ const {MAX_NAME,cleanText,BRAND,pad,formatDate,timeText,validId,skinId,firstInde
 const {paletteFromImage,applyTheme,DEFAULT}=oc.color;
 const {loadImage}=oc.image;
 const {$,icon,icons,toast,closeModal,showModal,setupModals,copyText,saveBlob}=oc.ui;
-const {remember,remembered,openOwner,simpleLink,fullLink,sharedEdits,readLocal,saveLocal}=oc.share;
+const {remember,remembered,openOwner,simpleLink,fullLink,posterLink,sharedEdits,readLocal,saveLocal}=oc.share;
 
 const {setFrame}=oc.frames;
 const {createEditor}=oc.editor;
@@ -4918,7 +5164,18 @@ let skin=skinId(url.searchParams.get('skin')),openEditor,finishDeck;
 let rack,config={mirrors:[],sample:false}, row, edits=[],index=0,received=false, roots=[],sourceBase='', artToken=0;
 let activePlay=false,requestID=0,wasPlaying=false,mode=0,manualProgress=false,drag=null,blockClick=0;
 let triedAudio=new Set(),resumeAt=0,offset=0,lastVolume=1,loadAlarm,shareVersion=0,posterObj='';
-let activePalette=DEFAULT,signingKey=null;
+let activePalette=DEFAULT,signingKey=null,openShare,editCover,invitation;
+function hideInvitation(){
+  clearTimeout(invitation);
+  $('#savePrompt').hidden=true;
+}
+function invite(i){
+  hideInvitation();
+  $('#toast').classList.remove('show');
+  $('#showSavedPoster').onclick=()=>openShare(i);
+  $('#savePrompt').hidden=false;
+  invitation=setTimeout(hideInvitation,4000);
+}
 const readonly=url.searchParams.get('v')==='1'||url.searchParams.has('mix');
 const canEdit=()=>!readonly&&!received&&!!(signingKey||(!row?.editor&&(local||id==='demo')));
 const roomName=()=>edits[0]?.room||row.name+'的唱片室';
@@ -4931,11 +5188,12 @@ const media=(i,ext,base=sourceBase)=>new URL('music/'+id+'/'+(ext==='jpg'?coverK
 const cover=(i=index)=>edits[i]?.src||media(i,'jpg');
 const cleanBase=target=>{try{return target?siteBase(target):'';}catch{return '';}};
 const labelText=(i=index)=>edits[i]?.title||'Vol. '+pad(i+1);
-const trackURL=()=>{
+const trackURL=(which=index)=>{
   const base=local||direct?here:config.entry||here;
   const link=customerUrl(base,id,local);
-  if(row.editor)link.searchParams.set('v','1');
-  link.searchParams.set('t',String(index+1));
+  if(builtIn&&id===builtIn.id&&base===here)link.searchParams.delete('id');
+  link.searchParams.set('v','1');
+  link.searchParams.set('t',String(which+1));
   if(skin!=='midnight')link.searchParams.set('skin',skin);
   return link;
 };
@@ -5265,6 +5523,7 @@ function syncAccess(){
   $('#roomButton').title=locked?(readonly?'只读试听':'输入专属编辑码'): '修改唱片室名称';
   $('#roomButton').setAttribute('aria-label',roomName()+' · '+$('#roomButton').title);
   $('#endOwner').hidden=!signingKey;
+  $('#editCenter').hidden=$('#revisePoster').hidden=$('#roomButton').disabled;
 }
 function bindRoom(){
   const input=$('#roomInput'),code=$('#ownerCode'),note=$('#ownerStatus'),unlock=$('#unlockOwner');
@@ -5274,15 +5533,20 @@ function bindRoom(){
     $('#saveRoom').textContent=proof?'应用到预览':'保存名称';
     showModal('#roomDialog','#roomInput');input.select();
   };
-  let attempt=0;
-  $('#roomButton').onclick=()=>{
-    if(canEdit()){openRoom();return;}
+  let attempt=0,afterUnlock;
+  function requestEdit(action){
+    hideInvitation();
+    if(canEdit()){action();return;}
     if(!row.editor||readonly||received)return;
     code.value='';note.textContent='请勿把编辑码与艺术码一起转发。';
     $('#rememberOwner').checked=false;unlock.disabled=false;
     showModal('#ownerDialog','#ownerCode');
-  };
-  $('#ownerDialog').addEventListener('dismiss',()=>{attempt++;code.value='';});
+    afterUnlock=action;
+  }
+  $('#roomButton').onclick=()=>requestEdit(openRoom);
+  editCover=(i,focus=false)=>requestEdit(()=>openEditor(i,focus));
+  $('#editCenter').onclick=()=>editCover(index);
+  $('#ownerDialog').addEventListener('dismiss',()=>{attempt++;code.value='';afterUnlock=null;});
   $('#ownerForm').onsubmit=async e=>{
     e.preventDefault();if(readonly||received||unlock.disabled)return;
     const token=++attempt;
@@ -5292,7 +5556,8 @@ function bindRoom(){
       const own=await readLocal(row);
       if(token!==attempt)return;
       const persist=$('#rememberOwner').checked;
-      signingKey=key;edits=own;closeModal();fillAppearance();syncAccess();rack.reset();visuals();openRoom();
+      const next=afterUnlock;
+      signingKey=key;edits=own;closeModal();fillAppearance();syncAccess();rack.reset();visuals();next?.();
       if(persist&&!await remember(row,key))toast('本次可以编辑，关闭网页后需要再输入编辑码。');
     }catch(err){
       if(token===attempt){note.textContent=err.message||'编辑码验证失败';unlock.disabled=false;code.select();}
@@ -5326,11 +5591,12 @@ function bindEditing() {
       if(i===index)visuals();
       if(proof){toast('已应用到本次预览，刷新后恢复默认');return;}
       const ok=await saveLocal(row,edits,i);
-      toast(ok?'已保存到本机':storageWarning,ok?1750:6000);
+      if(!ok)toast(storageWarning,6000);
+      else if(canEdit()&&!$('.modal:not([hidden])'))invite(i);
     }
   });
-  $('#rename').onclick=()=>openEditor(index,true);
-  $('#coverButton').onclick=()=>openEditor(index);
+  $('#rename').onclick=()=>editCover(index,true);
+  $('#coverButton').onclick=()=>editCover(index);
   $('#keepSnapshot').hidden=true;$('#exitSnapshot').hidden=true;
 }
 function showReceived() {
@@ -5341,11 +5607,10 @@ function showReceived() {
 function beforeEditingShared(){return !canEdit();}
 function bindSharing(){
   const link=$('#shareUrl'),copy=$('#copyShare'),share=$('#nativeShare'),hi=$('#hiShare');
-  let scan,shareIndex,shareEntry,shareData,posterBlob,largeMode=false,layout='vinyl',shareSkin;
+  let scan,shareIndex,shareEntry,shareData,posterBlob,largeMode=false,shareSkin;
   function tabs(isPoster) {
     $('#linkTab').setAttribute('aria-pressed',String(!isPoster));
-    $('#posterTab').setAttribute('aria-pressed',String(isPoster&&layout==='vinyl'));
-    $('#ticketTab').setAttribute('aria-pressed',String(isPoster&&layout==='ticket'));
+    $('#posterTab').setAttribute('aria-pressed',String(isPoster));
     $('#linkPanel').hidden=isPoster;$('#posterPanel').hidden=!isPoster;
   }
   function cleanPoster(){
@@ -5369,12 +5634,22 @@ function bindSharing(){
       const {poster}=oc.poster;
       if(version!==shareVersion)return;
       const {title,quote,frame}=shareData[shareIndex];
-      const opts={src:$('#shareCover').src,title,quote,frame,layout,skin:shareSkin,name:printedName(),
-        url:shareEntry.href,number:shareIndex+1,date:row.tracks[shareIndex].date};
+      const href=await posterLink(shareEntry,id,shareData,shareIndex,signingKey,received?url:null,row.editor);
+      if(version!==shareVersion)return;
+      if(!href)throw Error('这版内容无法完整放入二维码，请改用「分享链接」。');
+      const opts={src:$('#shareCover').src,title,quote,frame,skin:shareSkin,name:printedName(),
+        url:href,number:shareIndex+1,date:row.tracks[shareIndex].date};
       scan=new AbortController();
       let checks=[],best=-1;
-      for(let placement=0;placement<3;placement++){
-        const blob=await poster({...opts,placement});
+      const canResize=!received&&href.includes('#P2');
+      const attempts=canResize?[438,428,414,396]:[0,0,0];
+      for(const [step,capacity] of attempts.entries()){
+        if(step&&canResize){
+          const retry=await posterLink(shareEntry,id,shareData,shareIndex,signingKey,null,row.editor,capacity);
+          if(!retry||version!==shareVersion)break;
+          opts.url=retry;
+        }
+        const blob=await poster({...opts,placement:step%3});
         if(version!==shareVersion)return;
         status.textContent=reason+'正在本机检查原图与压缩图中的二维码…';
         const tested=await verifyCode(blob,opts.url,scan.signal);
@@ -5383,13 +5658,14 @@ function bindSharing(){
         if(count>best){posterBlob=blob;best=count;checks=tested;}
         if(!tested.length||count===tested.length)break;
       }
+      if(version!==shareVersion)return;
       posterObj=URL.createObjectURL(posterBlob);
       $('#posterPanel').removeAttribute('aria-busy');
       $('#poster').src=posterObj;$('#poster').hidden=false;
       $('#downloadPoster').disabled=false;
-      $('#poster').alt=(layout==='ticket'?'首演票根卡':'黑胶典藏卡')+'，1080 × 1600，长按保存';
+      $('#poster').alt='分享海报，1080 × 1600，长按保存';
       const report=checks.length?(best===checks.length?'读码自测通过':'读码仅通过 '+best+' / '+checks.length+'，建议改发链接'):'本机不支持读码自测';
-      status.textContent=reason+report+'。长按保存，扫码听原曲。'+(reason?'海报保留本次定制。':'分享链接可带上你的修改。');
+      status.textContent=reason+report+'。长按保存，'+(shareData[shareIndex].src?'扫码可见新封面缩略图，分享链接更清晰。':'扫码即可收听这张唱片。');
     }catch(e) {
       if(version===shareVersion)$('#posterPanel').removeAttribute('aria-busy');
       if(version===shareVersion)status.textContent=reason+'海报生成失败。'+(e.message||'请重新打开当前专辑再试。');
@@ -5408,7 +5684,7 @@ function bindSharing(){
     const status=$('#linkStatus');
     status.textContent=high?'正在加密并保存高清版本…':'正在整理这一版唱片…';
     try {
-      const href=received?url.href:await (high?fullLink(shareEntry,id,shareData,config.share,signingKey):simpleLink(shareEntry,id,shareData,large,signingKey));
+      const href=received?url.href:await (high?fullLink(shareEntry,id,shareData,config.share,signingKey):simpleLink(shareEntry,id,shareData,large,signingKey,shareIndex));
       if(version!==shareVersion)return;
       if(!href)throw Error('link limit');
       link.value=href;link.hidden=false;copy.disabled=false;share.hidden=!navigator.share;
@@ -5420,22 +5696,24 @@ function bindSharing(){
       if(version===shareVersion)await renderPoster(high?'高清服务不可用或已超限。':large?'清晰链接过长或不可用。':'轻量链接过长或不可用。',high?'hd':large?'long':'short');
     }
   }
-  $('#share').onclick=()=>{
-    shareIndex=index;shareEntry=trackURL();shareSkin=skin;layout='vinyl';link.value='';shareData=edits.map(v=>({...v}));
+  openShare=(i=index)=>{
+    hideInvitation();
+    shareIndex=i;shareEntry=trackURL(i);shareSkin=skin;link.value='';shareData=edits.map(v=>({...v}));
     paint($('#shareCover'),shareIndex);
-    $('#shareLabel').textContent=current().title||roomName();
-    $('#shareDescription').textContent='Vol. '+pad(index+1)+' · '+formatDate(track().date);
+    $('#shareLabel').textContent=shareData[i].title||roomName();
+    $('#shareDescription').textContent='Vol. '+pad(i+1)+' · '+formatDate(row.tracks[i].date);
     $('#localNote').hidden=!local;
     if(phonePreview)$('#localNote').textContent='同一局域网内的临时试听。关闭预览或十分钟到期后，链接和海报码会失效。正式分享请使用已发布的页面。';
     showModal('#shareDialog');renderPoster();
   };
+  $('#share').onclick=()=>openShare();
+  $('#revisePoster').onclick=()=>{closeModal();editCover(shareIndex);};
   $('#shareDialog').addEventListener('dismiss',()=>{shareVersion++;cleanPoster();});
   $('#linkTab').onclick=()=>{if(link.value){shareVersion++;cleanPoster();tabs(false);}else prepare();};
   hi.onclick=$('#tryHD').onclick=()=>prepare(true);
   $('#tryLong').onclick=()=>prepare(false,true);
   $('#roomyLink').onclick=()=>prepare(false,!largeMode);
-  $('#posterTab').onclick=()=>{layout='vinyl';renderPoster();};
-  $('#ticketTab').onclick=()=>{layout='ticket';renderPoster();};
+  $('#posterTab').onclick=()=>renderPoster();
   copy.onclick=async()=>{
     if(await copyText(link.value,link))toast('分享链接已复制');
     else {link.focus();link.select();toast('请长按选中的链接复制，或改发海报',4200);}
@@ -5444,7 +5722,7 @@ function bindSharing(){
     try {await navigator.share({title:$('#shareLabel').textContent,url:link.value});}
     catch(e) {if(e.name!=='AbortError')renderPoster('系统分享不可用。');}
   };
-  $('#downloadPoster').onclick=()=>{if(posterBlob)saveBlob(posterBlob,'OC-'+id+'-'+pad(shareIndex+1)+'-'+layout+'-1080x1600.png');};
+  $('#downloadPoster').onclick=()=>{if(posterBlob)saveBlob(posterBlob,'OC-'+id+'-'+pad(shareIndex+1)+'-分享海报-1080x1600.png');};
 }
 async function init() {
   icons();setupModals();
@@ -5484,7 +5762,7 @@ async function init() {
   index=Number.isInteger(t)&&t>=1&&t<=row.tracks.length?t-1:received?0:firstIndex(row);
   rack=createRack({row,player,deck:$('#deck'),disc,paint,labelText,current:()=>index,onShelve:pauseAudio,
     install:i=>i===index&&!audio.error?play():select(i,true),canPick:()=>!drag,
-    frameAt:i=>edits[i]?.frame,edit:i=>openEditor(i)});
+    frameAt:i=>edits[i]?.frame,edit:i=>editCover(i)});
   select(index);
   $('#share').disabled=false;
   if(warning)toast(warning,6500);
@@ -5534,7 +5812,7 @@ return {};
       <button data-theme="velvet" aria-pressed="false">红丝绒</button>
       <button data-theme="chess" aria-pressed="false">黑白棋</button>
     </div>
-    <button class="share-button" id="share" aria-label="分享唱片" disabled><span data-icon="upshare"></span><span>分享</span></button>
+    <button class="share-button" id="share" type="button" disabled>生成专属海报</button>
   </div>
 </header>
 <div id="loading" class="state-page" role="status">
@@ -5562,6 +5840,7 @@ return {};
           </span>
           <span class="buffering spinner"></span>
         </button>
+        <button type="button" id="editCenter" data-icon="camera" aria-label="调整封面" title="换图、调整构图和歌名" hidden></button>
         <span class="pedestal"></span><div class="arm-holder"></div>
         <button type="button" id="arm" class="arm" aria-label="点按唱臂播放或暂停" title="点按唱臂播放或暂停">
           <picture><source srcset="./assets/arm.webp" type="image/webp"><img alt="" src="./assets/tonearm.svg" draggable="false"></picture>
@@ -5677,8 +5956,7 @@ return {};
     <button class="round x" data-close data-icon="close" aria-label="关闭"></button>
     <h2 id="shareTitle">分享唱片</h2>
     <div class="tabs">
-      <button id="posterTab" aria-pressed="true">黑胶典藏卡</button>
-      <button id="ticketTab" aria-pressed="false">首演票根卡</button>
+      <button id="posterTab" aria-pressed="true">分享海报</button>
       <button id="linkTab" aria-pressed="false">分享链接</button>
     </div>
     <div id="linkPanel">
@@ -5692,6 +5970,7 @@ return {};
     </div>
     <div id="posterPanel" hidden>
       <img id="poster" alt="唱片分享海报，长按保存" hidden>
+      <button type="button" id="revisePoster" class="link" hidden>调整封面与歌名</button>
       <p id="posterStatus" class="helper" role="status"></p>
       <button class="primary" id="downloadPoster"><span data-icon="download"></span>保存海报</button>
       <div id="altLinks" hidden>
@@ -5702,6 +5981,7 @@ return {};
     <p class="helper" id="localNote" hidden>本机预览的链接和二维码只在这台电脑有效。</p>
   </div>
 </div>
+<div id="savePrompt" role="status" aria-live="polite" hidden><span>已保存专属封面 · 生成一张海报去晒单？</span><button type="button" id="showSavedPoster">立即生成 →</button></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <audio id="audio" preload="metadata" playsinline webkit-playsinline="true"></audio>
 <noscript>请开启浏览器的 JavaScript 后再打开唱片机。</noscript>

@@ -1,7 +1,7 @@
 {
   "id": "GJnfWRf9hEOv_kNv",
   "name": "Zephyr Caelum",
-  "revision": 1,
+  "revision": 2,
   "openingKey": "ccb4d0cfab40b151",
   "tracks": [
     {
@@ -16,7 +16,8 @@
         41,
         18,
         51
-      ]
+      ],
+      "coverKey": "0acbefea2108fb93"
     }
   ],
   "editor": {
