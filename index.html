@@ -4957,25 +4957,45 @@ function writeLines(ctx,text,x,y,maxWidth,maxHeight,initial,weight=620) {
 // gets painted over and the same byte stream and H correction are preserved.
 function finderPenalty(grid){
   const n=grid.length;
-  const run=(y,x,dy,dx)=>{
-    let a=0,b=0,c=0;
-    const value=i=>grid[y+i*dy]?.[x+i*dx];
-    while(value(a))a++;
-    while(value(a+b)===false)b++;
-    while(value(a+b+c))c++;
-    return [a,b,c];
-  };
-  function likeFinder(y,x,dy,dx) {
-    const [left,w1,b1]=run(y,x,-dy,-dx),[right,w2,b2]=run(y,x,dy,dx);
-    if(!w1||!w2||!b1||!b2||Math.abs(left-right)>1)return false;
-    const center=left+right-1, unit=(b1+w1+center+w2+b2)/7;
-    return Math.abs(center/3-unit)<unit*.52 && [w1,w2,b1,b2].every(k=>Math.abs(k-unit)<unit*.52);
+  // A scanner looks for 1:1:3:1:1 runs, crosses at their centre, then
+  // recentres the horizontal line. Count each candidate just once per
+  // scan line, including centres between two cells on an even-width run.
+  function profile(y,x,vertical){
+    const pos=vertical?y:x;
+    const at=i=>vertical?grid[i]?.[x]:grid[y][i];
+    if(!at(pos))return null;
+    let lo=pos,hi=pos;
+    while(at(lo-1))lo--;
+    while(at(hi+1))hi++;
+    const center=(lo+hi+1)>>1,span=hi-lo+1;
+    let l=lo,r=hi;
+    while(at(l-1)===false)l--;
+    while(at(r+1)===false)r++;
+    const middleLeft=lo-l,middleRight=r-hi;
+    lo=l;hi=r;
+    while(at(lo-1))lo--;
+    while(at(hi+1))hi++;
+    const width=hi-lo+1;
+    const fits=run=>run*14>width&&run*14<3*width;
+    if(!fits(middleLeft)||!fits(middleRight)||!fits(l-lo)||!fits(hi-r)||
+       span*14<=3*width||span*14>=9*width)return null;
+    return {center,width};
   }
   let penalty=0;
   for(let y=2;y<n-2;y++)for(let x=2;x<n-2;x++) {
-    if(!grid[y][x] || !(grid[y][x-1]||grid[y][x+1]))continue;
-    if((y===3&&(x===3||x===n-4))||(x===3&&y===n-4))continue;
-    if(likeFinder(y,x,0,1)&&likeFinder(y,x,1,0))penalty+=8000;
+    if(!grid[y][x]||!grid[y][x+1])continue;
+    const h=profile(y,x,false);
+    while(grid[y][x+1])x++;
+    if(!h)continue;
+    const v=profile(y,h.center,true);
+    if(!v||Math.abs(h.width-v.width)*5>=2*h.width)continue;
+    const again=profile(v.center,h.center,false);
+    if(!again||Math.abs(h.width-again.width)*5>=h.width)continue;
+    const cx=again.center,cy=v.center;
+    if((cy===3&&(cx===3||cx===n-4))||(cx===3&&cy===n-4))continue;
+    // Bottom-half lookalikes are particularly liable to be chosen as
+    // the lower left corner in a dense code. Keep normal ISO scoring too.
+    penalty+=cy>=n/2-4?20000:800;
   }
   return penalty;
 }
@@ -4996,7 +5016,8 @@ function codeMatrix(url,variant=0) {
     const encoded=marker+1+Math.ceil((url.length-marker-1)*11/16);
     // Keep common portrait sizes on a predictable grid for the compact
     // print layout. Large snapshots use the smallest version that fits.
-    const target=encoded>453&&encoded<=647?28:encoded>325&&encoded<=453?23:0;
+    const target=encoded>453&&encoded<=647?28:
+      encoded>325&&encoded<=453?(variant!==0&&encoded<=432?22:23):0;
     const code=qrcode(compact?target:0,'H');
     if(compact){
       code.addData(url.slice(0,marker+1),'Byte');
@@ -5188,20 +5209,24 @@ function printArea(url,placement){
   const cells=codeMatrix(url,placement).n+10;
   // A 5px module survives a 432px chat preview on an exact 2px grid.
   // Use more of the page for a signed cover than for a plain delivery URL.
-  const cap=cells>106?Math.min(740,cells*5):placement===1?482:cells<=51?473:535;
+  // A six-pixel alternative aligns 720 and 540px resizes exactly.
+  // Use a different raster when the first self-test needs another attempt.
+  const cap=cells>106?Math.min(740,cells*(placement!==0&&cells<=115?6:5)):placement===1?482:cells<=51?473:535;
   const cell=Math.max(4,Math.min(11,Math.floor(cap/cells)));
   const square=Math.max(454,cells*cell);
   return {square,top:Math.min(953,1495-square)};
 }
 function printedQR(c,url,t,placement,area) {
   const {square}=area;
-  const offset=square===695?15:square>535?(placement===1?-5:5):placement===1?5:placement===2?-5:0;
+  const wide=square>=666&&square<=738&&square%6===0;
+  const offset=square===695?15:square===690?5:wide?6:square>535?5:placement===1?5:placement===2?-5:0;
   const cx=995-square/2+offset;
   const cy=1492-square/2-offset;
   c.save();
   // Shift the whole printed block, never individual modules. The small
   // phase variation helps when a messenger halves a five-pixel grid.
   if(square===695)c.translate(placement===1?2:0,-1);
+  if(square===595&&placement===1)c.translate(0,-2);
   c.strokeStyle=t['--foil'];c.lineWidth=1;
   c.strokeRect(cx-square/2-7,cy-square/2-7,square+14,square+14);
   c.fillStyle='white';c.fillRect(cx-square/2-2,cy-square/2-2,square+4,square+4);
@@ -5783,7 +5808,10 @@ function bindSharing(){
       const {poster}=oc.poster;
       if(version!==shareVersion)return;
       const {title,quote,frame}=shareData[shareIndex];
-      const href=await posterLink(shareEntry,id,shareData,shareIndex,signingKey,received?url:null,row.editor);
+      // Keep the first code on the six-pixel grid. This keeps its modules
+      // aligned even if a chat app delivers a half-size JPEG.
+      const budgets=[438,423,655,412,396];
+      const href=await posterLink(shareEntry,id,shareData,shareIndex,signingKey,received?url:null,row.editor,budgets[0]);
       if(version!==shareVersion)return;
       if(!href)throw Error('这版内容无法完整放入二维码，请改用「分享链接」。');
       const opts={src:$('#shareCover').src,title,quote,frame,skin:shareSkin,name:printedName(),
@@ -5791,14 +5819,14 @@ function bindSharing(){
       scan=new AbortController();
       let checks=[],best=-1;
       const canResize=!received&&href.includes('#P2');
-      const attempts=canResize?[655,599,438,414]:[0,0,0];
+      const attempts=canResize?budgets:[0,0,0];
       for(const [step,capacity] of attempts.entries()){
         if(step&&canResize){
           const retry=await posterLink(shareEntry,id,shareData,shareIndex,signingKey,null,row.editor,capacity);
           if(!retry||version!==shareVersion)break;
           opts.url=retry;
         }
-        const blob=await poster({...opts,placement:step%3});
+        const blob=await poster({...opts,placement:(step+(opts.url.includes('#P2')?1:0))%3});
         if(version!==shareVersion)return;
         status.textContent=reason+'正在本机检查原图与压缩图中的二维码…';
         const tested=await verifyCode(blob,opts.url,scan.signal);
